@@ -1,0 +1,11 @@
+# installed packages (huge, and npm install can always rebuild them)
+node_modules/
+
+# secrets: your API key will live in here
+.env
+
+# build output
+dist/
+
+# macOS clutter
+.DS_Store
