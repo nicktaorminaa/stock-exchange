@@ -4,24 +4,25 @@ import { getQuote } from './finnhub.js';
 const app = express();
 const PORT = 3001;
 
-// Fail fast: without a key, every quote request would fail anyway.
+// Check if the FINNHUB_API_KEY environment variable is set
 if (!process.env.FINNHUB_API_KEY) {
-  console.error('Missing FINNHUB_API_KEY. Copy .env.example to .env and add your key.');
+  console.error('Error: FINNHUB_API_KEY environment variable is not set.');
   process.exit(1);
 }
 
-// Health check: proves the server is up
+// Health check 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', time: new Date().toISOString() });
-});
+  res.json({ status: 'ok' }); 
+}); 
 
+//Define a route to get stock quote for a given symbol
 app.get('/api/quote/:symbol', async (req, res) => {
   const symbol = req.params.symbol.toUpperCase();
   const quote = await getQuote(symbol);
   res.json(quote);
 });
 
-// Error handler. Express recognizes it because it takes FOUR arguments.
+// Error handler
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: err.message });
