@@ -1,4 +1,21 @@
+/* Colors and fonts used across the whole app */
+:root {
+  --navy: #002f6c;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #dcdcdc;
+  --up: #12823b;
+  --down: #c8102e;
+}
+
+/* Make width and padding add up the way you'd expect */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  margin: 2rem;
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
 }

@@ -1,0 +1,27 @@
+.top-bar {
+  background: var(--navy);
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.page {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.message {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.message.error {
+  color: var(--down);
+}

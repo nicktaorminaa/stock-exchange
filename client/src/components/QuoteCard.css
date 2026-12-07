@@ -1,0 +1,86 @@
+.quote-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid var(--navy);
+}
+
+.symbol {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.updated {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.label {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.price {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.change {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.change.up {
+  color: var(--up);
+}
+
+.change.down {
+  color: var(--down);
+}
+
+/* Digits all the same width, so numbers line up and don't jiggle */
+.price,
+.change {
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  margin: 0;
+}
+
+/* On narrow screens (phones), stack the stats in one column */
+@media (max-width: 40rem) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

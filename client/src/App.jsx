@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import QuoteCard from './components/QuoteCard.jsx';
 import { fetchQuote } from './api.js';
+import './App.css';
 
 function App() {
   const [quote, setQuote] = useState(null);
@@ -20,14 +21,18 @@ function App() {
   }, []);
 
   return (
-    <main>
-      <h1>Stock Exchange</h1>
+    <>
+      <header className="top-bar">
+        <h1 className="brand">Stock Exchange</h1>
+      </header>
 
-      {error && <p className="error">Could not load the quote: {error}</p>}
-      {!error && !quote && <p>Loading…</p>}
-      {quote && <QuoteCard quote={quote} />}
-    </main>
-  );
+      <main className="page">
+        {error && <p className="message error">Could not load the quote: {error}</p>}
+        {!error && !quote && <p className="message">Loading…</p>}
+        {quote && <QuoteCard quote={quote} />}
+      </main>
+    </>
+  ); 
 }
 
 export default App;

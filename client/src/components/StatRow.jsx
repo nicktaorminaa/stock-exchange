@@ -1,3 +1,5 @@
+import './StatRow.css';
+
 function StatRow({ label, value }) {
   return (
     <div className="stat-row">

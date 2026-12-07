@@ -1,0 +1,19 @@
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-row dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Browsers indent <dd> by default; remove that */
+.stat-row dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
