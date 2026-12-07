@@ -24,8 +24,8 @@ export async function getQuote(symbol) {
         changePercent: data.dp, 
         dayHigh: data.h,
         dayLow: data.l,
-        openPrice: data.o,
+        open: data.o,
         previousClose: data.pc,
-        timestamp: data.t,
+        timestamp: new Date(data.t * 1000).toISOString(),
     }; 
 } 
