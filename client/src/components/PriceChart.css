@@ -1,0 +1,58 @@
+.price-chart {
+  margin-top: 1rem;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.range-buttons button {
+  margin-left: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* The selected range is filled in */
+.range-buttons button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart .line {
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Green when the price ended the period higher than it started, red when lower */
+.chart.up .line { stroke: var(--up); }
+.chart.up .area { fill: var(--up); opacity: 0.08; }
+.chart.down .line { stroke: var(--down); }
+.chart.down .area { fill: var(--down); opacity: 0.08; }
+
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

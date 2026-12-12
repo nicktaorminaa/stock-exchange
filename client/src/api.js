@@ -1,5 +1,7 @@
-export async function fetchQuote(symbol) {
-  const response = await fetch(`/api/quote/${encodeURIComponent(symbol)}`);
+// Shared by every request: GET a URL from our server and return its JSON,
+// or throw an Error with a message a person can read.
+async function getJson(url) {
+  const response = await fetch(url);
 
   // If the server is down, the body may not be JSON, so don't let parsing crash.
   const data = await response.json().catch(() => null);
@@ -15,4 +17,12 @@ export async function fetchQuote(symbol) {
   }
 
   return data;
+}
+
+export function fetchQuote(symbol) {
+  return getJson(`/api/quote/${encodeURIComponent(symbol)}`);
+}
+
+export function fetchHistory(symbol) {
+  return getJson(`/api/history/${encodeURIComponent(symbol)}`);
 }
