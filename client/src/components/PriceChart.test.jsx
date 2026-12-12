@@ -32,6 +32,23 @@ describe('PriceChart', () => {
     expect(screen.getByText('Low 107.00 · High 169.00')).toBeTruthy(); // last 63 points
   });
 
+  it('shows the price and date of the day under the pointer', async () => {
+    respondWith({ symbol: 'TSLA', points });
+    const { container } = render(<PriceChart symbol="TSLA" />);
+    await screen.findByRole('img');
+
+    const frame = container.querySelector('.chart-frame');
+    // jsdom doesn't lay out the page, so give the chart a pretend size
+    frame.getBoundingClientRect = () => ({ left: 0, top: 0, width: 600, height: 200 });
+
+    fireEvent.pointerMove(frame, { clientX: 300 }); // the middle of the 1M chart
+    expect(screen.getByText('159.00')).toBeTruthy();
+    expect(screen.getByText('2026-09-60')).toBeTruthy();
+
+    fireEvent.pointerLeave(frame);
+    expect(screen.queryByText('2026-09-60')).toBeNull();
+  });
+
   it('shows the server message when the chart is not set up', async () => {
     respondWith({ error: 'The price chart is not set up.' }, 503);
     render(<PriceChart symbol="TSLA" />);

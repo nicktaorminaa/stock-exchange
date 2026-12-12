@@ -39,9 +39,10 @@ export function toAreaPath(coordinates, height) {
 }
 
 // Which point is closest to x (in the SVG's own units)? Used for the hover tooltip.
+// This is toCoordinates in reverse: x = padding + index × stepX, solved for index.
 export function nearestIndex(x, count, width, padding = 8) {
   if (count < 2) return 0;
   const stepX = (width - padding * 2) / (count - 1);
   const index = Math.round((x - padding) / stepX);
-  return Math.min(count - 1, Math.max(0, index));
+  return Math.min(count - 1, Math.max(0, index)); // stay inside the data
 }
