@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toCoordinates, toLinePath, toAreaPath } from './chartMath.js';
+import { toCoordinates, toLinePath, toAreaPath, nearestIndex } from './chartMath.js';
 
 const points = [
   { date: '2026-12-08', close: 10 },
@@ -33,5 +33,20 @@ describe('paths', () => {
 
   it('closes the area along the bottom', () => {
     expect(toAreaPath(coordinates, 50)).toBe('M0.0 10.0 L5.0 2.0 L5.0 50 L0.0 50 Z');
+  });
+});
+
+describe('nearestIndex', () => {
+  // 5 points on a 600-wide chart with 8 padding sit at x = 8, 154, 300, 446, 592
+  it('snaps to the closest point', () => {
+    expect(nearestIndex(8, 5, 600)).toBe(0);
+    expect(nearestIndex(300, 5, 600)).toBe(2);
+    expect(nearestIndex(370, 5, 600)).toBe(2); // closer to 300 than to 446
+    expect(nearestIndex(380, 5, 600)).toBe(3); // closer to 446
+  });
+
+  it('never returns an index outside the data', () => {
+    expect(nearestIndex(-50, 5, 600)).toBe(0); // left of the chart
+    expect(nearestIndex(900, 5, 600)).toBe(4); // right of the chart
   });
 });
